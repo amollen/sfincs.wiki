@@ -1,6 +1,8 @@
-The numerical resolution parameters Ntheta, Nzeta, Nxi, and Nx depend strongly on the magnetic geometry and collisionality, with modest dependence also on the radial electric field. It is strongly recommended that you test for convergence with respect to Ntheta, Nzeta, Nxi, and Nx whenever beginning SFINCS calculations for a new scenario. Here are some suggested values of the resolution parameters for various situations.
+SFINCS output should only be believed if the results are converged with respect to the numerical resolution parameters Ntheta, Nzeta, Nxi, and Nx, i.e. if the physics output of the code does not change significantly when any of these parameters are increased. The values of Ntheta, Nzeta, Nxi, and Nx required for convergence depend strongly on the magnetic geometry and collisionality, with modest dependence also on the radial electric field. It is **strongly recommended** that you test for convergence with respect to Ntheta, Nzeta, Nxi, and Nx whenever beginning SFINCS calculations for a new scenario. Here are some suggested values of the resolution parameters for various situations.
 
 ### General suggestions
+
+The time and memory requirements of the code increase significantly when Ntheta, Nzeta, Nxi, or Nx are increased. Therefore, you probably want to only scan one of these four parameters at a time (rather than increasing two or more of them simultaneously) when testing for convergence.  Automatic convergence scans of this type are implemented in both the matlab and fortran versions of SFINCS.
 
 For nuPrime >= 1, the parameters required for convergence do not depend much on collisionality.  For nuPrime < 1, the values of Ntheta, Nzeta, and Nxi required for convergence increase dramatically as nuPrime decreases.  The Nx required for convergence does not depend much on collisionality, though typically the required value increases slightly with collisionality when nuPrime > 1.
 
@@ -8,7 +10,7 @@ The resolution parameters do not need to vary much with the radial electric fiel
 
 Nx required for convergence typically increases with the number of species.
 
-The solver tolerance required for convergence may be different depending on the collisionality, etc.
+The solver tolerance required for convergence may be different depending on the collisionality, magnetic geometry, numerical resolution parameters, etc.
 
 ### W7-X geometry, keeping all B harmonics (geometryScheme=11, min_Bmn_to_load=0)
 
@@ -16,7 +18,8 @@ The following resolution parameters were found to be reasonable for a single ion
 
 nuPrime | Ntheta | Nzeta | Nxi | Nx
 --- | --- | --- | --- | ---
-0.01 | 11 | 64 | 68 | 5
+0.001| 29 | 83 | 180 | 5
+0.01 | 11 | 64 | 100 | 5
 0.1 | 11 | 37 | 37 | 5
 0.3 | 11 | 29 | 30 | 5
 1 | 13 | 31 | 24 | 6
@@ -30,6 +33,7 @@ The following resolution parameters were found to be reasonable for a single ion
 
 nuPrime | Ntheta | Nzeta | Nxi | Nx
 --- | --- | --- | --- | ---
+0.001| 85 | 41 | 103 | 5
 0.01 | 21 | 25 | 70 | 5
 0.1 | 15 | 13 | 37 | 5
 0.3 | 15 | 13 | 34 | 6
