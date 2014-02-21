@@ -30,7 +30,7 @@ The following resolution parameters were found to be reasonable for a single ion
 
 nuPrime | Ntheta | Nzeta | Nxi | Nx
 --- | --- | --- | --- | ---
-0.01 | 15 | 15 | 48 | 5
+0.01 | 21 | 25 | 70 | 5
 0.1 | 15 | 13 | 37 | 5
 0.3 | 15 | 13 | 34 | 6
 1 | 13 | 13 | 13 | 8
