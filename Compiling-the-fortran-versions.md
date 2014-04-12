@@ -8,11 +8,7 @@ Superlu_dist had a bug prior to version 3.3 which causes SFINCS to sometimes ret
 
 The following procedure worked as of 22 Feb 2014.
 
-First, in sfincs.F90 and solveDKE.F90, uncomment the line 
-
-    #define PetscGetTime PetscTime
-
-near the top of the file.  Next, enter the following commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories:
+First, enter the following commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories:
 
     cp makefile.edison makefile  
     module load cray-petsc  
