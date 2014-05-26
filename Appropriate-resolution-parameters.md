@@ -26,6 +26,7 @@ nuPrime | Ntheta | Nzeta | Nxi | Nx
 10 | 13 | 35 | 12 | 7
 100 | 11 | 37 | 13 | 8
 
+For figure 3 in the Physics of Plasmas paper on SFINCS, (Landreman et al, Phys. Plasmas 21, 042503 (2014)), corresponding to a pure plasma with n = 6.6*10^19 / m^3 and T_i = T_e = 1 keV, the calculations used Ntheta = 19, Nzeta = 59, Nxi = 60, Nx = 5, and solverTolerance = 1e-7.
 
 ### Simplified LHD geometry (geometryScheme=2)
 
