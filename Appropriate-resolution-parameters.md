@@ -26,7 +26,9 @@ nuPrime | Ntheta | Nzeta | Nxi | Nx
 10 | 13 | 35 | 12 | 7
 100 | 11 | 37 | 13 | 8
 
-For figure 3 in the Physics of Plasmas paper on SFINCS, (Landreman et al, Phys. Plasmas 21, 042503 (2014)), corresponding to a pure plasma with n = 6.6*10^19 / m^3 and T_i = T_e = 1 keV, the calculations used Ntheta = 19, Nzeta = 59, Nxi = 60, Nx = 5, and solverTolerance = 1e-7.
+For figure 3 in the Physics of Plasmas paper on SFINCS, (Landreman et al, Phys. Plasmas 21, 042503 (2014)), corresponding to a pure plasma with n = 6.6*10^19 / m^3 and T_i = T_e = 1 keV, the calculations used Ntheta = 19, Nzeta = 59, Nxi = 60, NL = 4, Nx = 5, and solverTolerance = 1e-7.
+
+More recently, we have carried out convergence studies for a lower-collisionality W7-X scenario with core electron temperature 6.3 keV and density 10^20 / m^3. For this scenario, higher Nzeta and Nxi was required due to the lower collisionality. Suitable parameters were Ntheta = 19, Nzeta = 125, Nxi = 140, NL = 4, Nx = 5, NxPotentialsPerVth = 40, xMax = 5, and solverTolerance = 1e-7. Each run at these parameters on Edison at NERSC used 6 nodes, each with 64 GB memory, using 6 processors per node for a total of 36 processors. Each run took about 7-9 minutes. The limiting factor for SFINCS is memory (because the code factorizes a huge matrix and the factors have a lot of nonzeros), not so much the number of processors, so on other systems I would expect you need 6 * 64 GB = 384 GB worth of nodes for this resolution. I highly recommend using a square number of processors (16, 36, 64, 144) due to a bug in superlu_dist when running for a non-square number of processors. To facilitate running with a square number of processors, and to keep the memory per processor from getting too small, I often run with fewer processors per node than the maximum available. For example in these runs I used 6 processors / node rather than the available 24 processors per node. (This means each processor could access 64 GB / 6 = 10.67 GB rather than 64 GB / 24 = 2.67 GB.)
 
 ### Simplified LHD geometry (geometryScheme=2)
 
