@@ -32,11 +32,11 @@ The following procedure worked as of 17 Sep 2014.
 
 First, enter the following (tcsh) commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories:
 
-   module load petsc-real/3.5.1
-   module load hdf5-mpi
-   setenv SFINCS_SYSTEM hydra
-   make clean
-   make all
+    module load petsc-real/3.5.1  
+    module load hdf5-mpi  
+    setenv SFINCS_SYSTEM hydra  
+    make clean  
+    make all  
 
 To run one also needs to add ${HDF5_HOME}/lib to LD_LIBRARY_PATH.
 As an example to run interactively with 8 processes:
