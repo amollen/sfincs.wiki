@@ -32,8 +32,7 @@ The following procedure worked as of 17 Sep 2014.
 
 First, enter the following (tcsh) commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories:
 
-    module load petsc-real/3.5.1  
-    module load hdf5-mpi  
+    module load petsc-real/3.5.1 hdf5-mpi  
     setenv SFINCS_SYSTEM hydra  
     make clean  
     make all  
@@ -45,7 +44,6 @@ As an example to run interactively with 8 processes:
 
 Create a file named `host.list` with a line `localhost` (i.e. 8 lines in this example) for each processor you intend to use, in the simulation directory.
    
-    module load petsc-real/3.5.1  
-    module load hdf5-mpi  
+    module load petsc-real/3.5.1 hdf5-mpi   
     setenv LD_LIBRARY_PATH ${LD_LIBRARY_PATH}:${HDF5_HOME}/lib  
     poe ./sfincs -procs 8  
