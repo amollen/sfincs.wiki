@@ -38,14 +38,14 @@ First, enter the following (tcsh) commands from the `sfincs/fortran/singleSpecie
     make clean  
     make all  
 
-To run one also needs to add ${HDF5_HOME}/lib to LD_LIBRARY_PATH.
+To run one also needs to add `${HDF5_HOME}/lib` to `LD_LIBRARY_PATH`.
 As an example to run interactively with 8 processes:
 
-   ssh hydra-i.rzg.mpg.de
+    ssh hydra-i.rzg.mpg.de  
 
-Create a file named "host.list with" a line "localhost" for each processor you intend to use, in the simulation directory.
+Create a file named `host.list` with a line `localhost` (i.e. 8 lines in this example) for each processor you intend to use, in the simulation directory.
    
-   module load petsc-real/3.5.1
-   module load hdf5-mpi
-   setenv LD_LIBRARY_PATH ${LD_LIBRARY_PATH}:${HDF5_HOME}/lib
-   poe ./sfincs -procs 8
+    module load petsc-real/3.5.1  
+    module load hdf5-mpi  
+    setenv LD_LIBRARY_PATH ${LD_LIBRARY_PATH}:${HDF5_HOME}/lib  
+    poe ./sfincs -procs 8  
