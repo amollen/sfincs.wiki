@@ -58,6 +58,7 @@ Download and install Valgrind.
 
 Do not use the pgi compiler. Here we use gcc.
 Download and install PETSc (we used petsc-3.5.2):
+
     export PETSC_DIR=$HOME/petsc-3.5.2 (or where you put petsc)
     export PETSC_ARCH=linux-glenn-mpi-real
     module load gcc/4.7/4.7.3
