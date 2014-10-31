@@ -69,6 +69,7 @@ Download and install PETSc (we used petsc-3.5.2):
 
 Then follow the instructions from configure about submitting a batch configure script and running reconfigure.
 
+    ./reconfigure-linux-glenn-mpi-real.py
     make all test
 
 Clone a copy of SFINCS from github and enter the version you want to build:
