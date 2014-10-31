@@ -66,10 +66,13 @@ Download and install PETSc (we used petsc-3.5.2):
     module load acml/gfortran64_fma4_mp/5.3.0
     ./configure --configModules=PETSc.Configure --optionsModule=PETSc.compilerOptions PETSC_ARCH=linux-glenn-mpi-real --with-large-file-io=1 --with-shared-libraries --with-debugging=no --known-mpi-shared-libraries=0 --with-mpi=1 with-mpi-dir=$MPI_HOME --with-mpiexec=mpirun --with-blacs=1 --with-blacs-lib=/c3se/apps/Glenn/ScaLAPACK/2.0.1-gcc46_openmpi15/lib/libscalapack.a --with-blacs-include=. --with-scalapack=1 --with-scalapack-lib=/c3se/apps/Glenn/ScaLAPACK/2.0.1-gcc46_openmpi15/lib/libscalapack.a --with-scalapack-include=. --with-blas-lapack-dir=/c3se/apps/Common/acml/5.3.0/gfortran64_fma4_mp/lib --with-fftw=0 --with-x=0 --with-batch=1 --with-hdf5=1 --with-hdf5-dir=/c3se/apps/Glenn/hdf5/1.8.9-gcc4.7-openmpi1.5.3/ --with-metis=1 --download-metis --with-superlu_dist=1 --download-superlu_dist --with-parmetis=1 --download-parmetis --with-valgrind=1 --with-valgrind-dir=YOUR_PATH_TO_VALGRIND
     (notice that you have to change YOUR_PATH_TO_VALGRIND to your Valgrind installation)
+
 Then follow the instructions from configure about submitting a batch configure script and running reconfigure.
+
     make all test
 
 Clone a copy of SFINCS from github and enter the version you want to build:
+
     export SFINCS_SYSTEM=glenn
     make clean
     make all
