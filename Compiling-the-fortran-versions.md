@@ -47,7 +47,6 @@ Set path to HDF5:
 
 Enter the following (tcsh) commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories to build SFINCS:
 
-    module load petsc-real/3.5.1 hdf5-mpi  
     setenv SFINCS_SYSTEM hydra  
     make clean  
     make all  
@@ -68,8 +67,7 @@ As an example to run interactively with 8 processes:
     ssh hydra-i.rzg.mpg.de  
 
 Create a file named `host.list` with a line `localhost` (i.e. 8 lines in this example) for each processor you intend to use, in the simulation directory.
-   
-    module load petsc-real/3.5.1 hdf5-mpi   
+     
     setenv LD_LIBRARY_PATH ${LD_LIBRARY_PATH}:${HDF5_HOME}/lib  
     poe ./sfincs -procs 8  
 
