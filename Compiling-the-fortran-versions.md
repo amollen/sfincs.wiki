@@ -28,7 +28,7 @@ But SFINCS seems to run fine nonetheless.
 
 ### IPP Hydra cluster: hydra.rzg.mpg.de
 
-OBSERVE: It seems as Petsc has a compatibility problem with the IBM implementation of MPI, which is the standard used at Hydra. Errors arise for large problems, when many MPI messages are sent and received. It is therefore recommended to fully avoid the IBM parallel environment, and use intel mpi instead.
+OBSERVE: It seems as Petsc has a compatibility problem with the IBM implementation of MPI, which is the standard used at Hydra. Errors arise for large problems, when many MPI messages are sent and received. It is therefore recommended to fully avoid the IBM parallel environment, and use intel MPI instead.
 
 The following procedure worked as of 16 Dec 2014.
 
