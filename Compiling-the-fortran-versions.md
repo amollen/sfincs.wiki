@@ -53,10 +53,14 @@ Enter the following (tcsh) commands from the `sfincs/fortran/singleSpecies/` and
     make all  
 
 To run one also needs to add `${HDF5_HOME}/lib` to `LD_LIBRARY_PATH`, i.e. add
+
     export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${HDF5_HOME}/lib
+
 in the job submission file.
 To use the intel parallel environment use
+
     # @ job_type = mpich
+
 in the job submission file, and submit the parallel job with mpiexec instead of poe.
 
 As an example to run interactively with 8 processes:
