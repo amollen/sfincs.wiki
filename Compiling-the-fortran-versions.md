@@ -28,16 +28,37 @@ But SFINCS seems to run fine nonetheless.
 
 ### IPP Hydra cluster: hydra.rzg.mpg.de
 
-The following procedure worked as of 17 Sep 2014.
+OBSERVE: It seems as Petsc has a compatibility problem with the IBM implementation of MPI, which is the standard used at Hydra. Errors arise for large problems, when many MPI messages are sent and received. It is therefore recommended to fully avoid the IBM parallel environment, and use intel mpi instead.
 
-First, enter the following (tcsh) commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories:
+The following procedure worked as of 16 Dec 2014.
+
+Load the following modules:
+
+    module switch intel/14.0
+    module unload mpi.ibm/1.3.0
+    module load mpi.intel/4.1.3
+    module switch mkl/11.1
+    module load petsc-real/3.5.2
+
+Set path to HDF5:
+
+    export HDF5_HOME=/hydra/u/system/SLES11/soft/hdf5/1.8.11/intel13.1/mpi.intel-4.1.0
+    export PATH=${PATH}:${HDF5_HOME}/bin
+
+Enter the following (tcsh) commands from the `sfincs/fortran/singleSpecies/` and/or `sfincs/fortran/multiSpecies/` directories to build SFINCS:
 
     module load petsc-real/3.5.1 hdf5-mpi  
     setenv SFINCS_SYSTEM hydra  
     make clean  
     make all  
 
-To run one also needs to add `${HDF5_HOME}/lib` to `LD_LIBRARY_PATH`.
+To run one also needs to add `${HDF5_HOME}/lib` to `LD_LIBRARY_PATH`, i.e. add
+    export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${HDF5_HOME}/lib
+in the job submission file.
+To use the intel parallel environment use
+    # @ job_type = mpich
+in the job submission file, and submit the parallel job with mpiexec instead of poe.
+
 As an example to run interactively with 8 processes:
 
     ssh hydra-i.rzg.mpg.de  
